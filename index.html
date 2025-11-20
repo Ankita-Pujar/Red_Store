@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Store | E-commerce Website Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            margin: 0;
+            background: #f6f6f6;
+            color: #222;
+        }
+        .container, .small-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .logo img {
+            width: 125px;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: #222;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        nav ul li a:hover {
+            color: #e74c3c;
+        }
+        .nav-icons img {
+            cursor: pointer;
+            margin-left: 15px;
+        }
+        .menu-icon { display: none; }
+
+        /* Utility/Layout Classes */
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin: 40px 0;
+        }
+        .col-2 {
+            flex: 1 1 45%;
+            min-width: 300px;
+        }
+        .col-2 img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .btn {
+            display: inline-block;
+            background: #e74c3c;
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 20px;
+            transition: background 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #c0392b;
+        }
+        .title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 40px 0 20px 0;
+            color: #e74c3c;
+            text-align: center;
+        }
+
+        /* Product Cards */
+        .col-3, .col-5 {
+            flex: 1 1 22%;
+            min-width: 180px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            padding: 15px;
+            text-align: center;
+        }
+        .col-4 {
+            flex: 1 1 250px;
+            position: relative;
+            transition: box-shadow 0.2s, transform 0.2s;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            background: #fff;
+            padding: 18px 12px;
+            margin-bottom: 24px;
+            overflow: hidden;
+            text-align: center;
+        }
+        .col-4:hover {
+            box-shadow: 0 8px 24px rgba(231,76,60,0.15);
+            transform: translateY(-6px) scale(1.03);
+        }
+        .col-4 img, .col-3 img, .col-5 img {
+            width: 100%;
+            border-radius: 8px;
+            max-width: 100%;
+            margin-bottom: 12px;
+            transition: transform 0.2s;
+        }
+        .col-4:hover img {
+            transform: scale(1.07);
+        }
+        .col-4 h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 8px 0 4px 0;
+            color: #e74c3c;
+        }
+        .col-4 p {
+            font-size: 1rem;
+            color: #222;
+            margin: 6px 0 0 0;
+        }
+        .ratings {
+            color: #f1c40f;
+            margin: 8px 0 6px 0;
+        }
+
+        /* Add to Cart Button */
+        .add-cart-btn {
+            display: block;
+            width: 100%;
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 0;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+        .add-cart-btn:hover {
+            background: #c0392b;
+        }
+
+        /* View Details Button */
+        .view-details-btn {
+            background: #3498db;
+            margin-top: 5px;
+        }
+        .view-details-btn:hover {
+            background: #2980b9;
+        }
+
+        /* Offer Section, Footer, Responsive CSS remains the same... */
+        .offer {
+            background: linear-gradient(90deg, #e74c3c 0%, #f6f6f6 100%);
+            border-radius: 10px;
+            margin: 40px 0; 
+            padding: 40px 0;
+        }
+        .offer-img {
+            max-width: 300px;
+            border-radius: 10px;
+        }
+        .footer {
+            background: #222;
+            color: #fff;
+            padding: 40px 0 20px 0;
+            margin-top: 40px;
+        }
+        .footer h3 {
+            color: #e74c3c;
+        }
+        .footer-col-1, .footer-col-2, .footer-col-3, .footer-col-4 {
+            flex: 1 1 22%;
+            min-width: 180px;
+            margin-bottom: 20px;
+        }
+        .footer ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer ul li {
+            margin-bottom: 10px;
+        }
+        .app-logo img {
+            width: 120px;
+            margin-right: 10px;
+        }
+        .cop {
+            text-align: center;
+            margin-top: 20px;
+            color: #bbb;
+            border-top: 1px solid #444;
+            padding-top: 20px;
+        }
+
+        /* Modal Styles (for View Details) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            overflow: auto;
+        }
+        .modal-content {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 90%;
+            width: 450px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: fadeIn 0.3s;
+        }
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 18px;
+            font-size: 1.8rem;
+            color: #e74c3c;
+            cursor: pointer;
+            line-height: 1;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* NEW: Added to Cart Notification Styles */
+        #cart-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2ecc71; /* Green success color */
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1100;
+            display: none; /* Hidden by default */
+            opacity: 0;
+            transition: opacity 0.5s, transform 0.5s;
+            transform: translateX(100%);
+            font-weight: 500;
+            pointer-events: none; /* Allows clicks to go through when not visible */
+        }
+        #cart-notification.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .navbar nav { display: none; }
+            .menu-icon { display: block; }
+
+            .row {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .col-2, .col-3, .col-4, .col-5 {
+                min-width: 100%;
+            }
+            .col-4 { min-width: 100%; }
+            .offer .row { flex-direction: column-reverse; }
+            .offer-img { margin: 20px auto; }
+            .footer .row { flex-direction: column; }
+            #cart-notification {
+                top: 15px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 80%;
+                text-align: center;
+            }
+            #cart-notification.show {
+                 transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body >
+    <div id="cart-notification">
+        <i class="fas fa-check-circle"></i> Item added to cart!
+    </div>
+    
+    <header class="navbar container">
+        <div class="logo">
+            <img src="C:\Users\Lenovo\Desktop\imz\logo.png" alt="Red Store Logo">
+        </div>
+        <nav>
+            <ul id="menuItems">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Products</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#">Account</a></li>
+            </ul>
+        </nav>
+        <div class="nav-icons">
+            <img src="C:\Users\Lenovo\Desktop\imz\cart.png" width="30px" height="30px" alt="Cart">
+            <img src="C:\Users\Lenovo\Desktop\imz\menu.png" class="menu-icon" alt="Menu" onclick="menutoggle()">
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-2">
+                <h1>Give your workout<br> <span style="color:#e74c3c">A New Style!</span></h1>
+                <p>Success isn't always about greatness. It's about consistency. Consistent<br> hard work gains success. Greatness will come.</p>
+                <a href="#" class="btn">Explore Now &#8594;</a>
+            </div>
+            <div class="col-2">
+                <img src="C:\Users\Lenovo\Desktop\imz\image1.png" alt="Workout style">
+            </div>
+        </div>
+    </div>
+
+    <div class="categories">
+        <div class="small-container">
+            <div class="row">   
+                <div class="col-3">
+                    <img src="C:\Users\Lenovo\Desktop\imz\category-1.jpg" alt="Category 1">
+                </div>
+                <div class="col-3">
+                    <img src="C:\Users\Lenovo\Desktop\imz\category-2.jpg" alt="Category 2">
+                </div>
+                <div class="col-3">
+                    <img src="C:\Users\Lenovo\Desktop\imz\category-3.jpg" alt="Category 3">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="small-container">
+        <h2 class="title">Featured Products</h2>
+        <div class="row" id="product-list-featured">
+            <div class="col-4">
+                <img src="C:\Users\Lenovo\Desktop\imz\product-1.jpg" alt="Red printed t-shirt" class="product-img" data-category="tshirt">
+                <h4>Red Printed T-shirt</h4>
+                <div class="ratings">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-o" ></i><i class="fa fa-star-o"></i>
+                </div>
+                <p>$50.00</p>
+                <button class="add-cart-btn" data-name="Red Printed T-shirt" data-price="$50.00">Add to Cart</button>
+                <button class="add-cart-btn view-details-btn" data-name="Red Printed T-shirt" data-price="$50.00" data-desc="High quality red printed t-shirt for workouts." data-img="E:\imz\product-1.jpg">View Details</button>
+            </div>
+            <div class="col-4">
+                <img src="C:\Users\Lenovo\Desktop\imz\product-2.jpg" alt="Shoes" class="product-img" data-category="shoes">
+                <h4>Shoes</h4>
+                <div class="ratings">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-o" ></i><i class="fa fa-star-o"></i>
+                </div>
+                <p>$50.00</p>
+                <button class="add-cart-btn" data-name="Shoes" data-price="$50.00">Add to Cart</button>
+                <button class="add-cart-btn view-details-btn" data-name="Shoes" data-price="$50.00" data-desc="Comfortable running shoes." data-img="E:\imz\product-2.jpg">View Details</button>
+            </div>
+            <div class="col-4">
+                <img src="C:\Users\Lenovo\Desktop\imz\product-3.jpg" alt="Pants" class="product-img" data-category="pants">
+                <h4>Pants</h4>
+                <div class="ratings">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-o" ></i><i class="fa fa-star-o"></i>
+                </div>
+                <p>$50.00</p>
+                <button class="add-cart-btn" data-name="Pants" data-price="$50.00">Add to Cart</button>
+                <button class="add-cart-btn view-details-btn" data-name="Pants" data-price="$50.00" data-desc="Stylish workout pants." data-img="E:\imz\product-3.jpg">View Details</button>
+            </div>
+            <div class="col-4">
+                <img src="C:\Users\Lenovo\Desktop\imz\product-4.jpg" alt="Shirt" class="product-img" data-category="tshirt">
+                <h4>Shirt</h4>
+                <div class="ratings">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-o" ></i><i class="fa fa-star-o"></i>
+                </div>
+                <p>$50.00</p>
+                <button class="add-cart-btn" data-name="Shirt" data-price="$50.00">Add to Cart</button>
+                <button class="add-cart-btn view-details-btn" data-name="Shirt" data-price="$50.00" data-desc="Classic workout shirt." data-img="E:\imz\product-4.jpg">View Details</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="small-container">
+        <h2 class="title">Latest Products</h2>
+        <div class="row" id="product-list-latest">
+            <div class="col-4">
+                <img src="C:\Users\Lenovo\Desktop\imz\product-5.jpg" alt="Shoes">
+                <h4>Shoes</h4>
+                <div class="ratings">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-o" ></i><i class="fa fa-star-o"></i>
+                </div>
+                <p>$50.00</p>
+                <button class="add-cart-btn" data-name="Shoes (Casual)" data-price="$50.00">Add to Cart</button>
+                <button class="add-cart-btn view-details-btn" data-name="Shoes (Casual)" data-price="$50.00" data-desc="Stylish casual shoes." data-img="E:\imz\product-5.jpg">View Details</button>
+            </div>
+            <div class="col-4">
+                <img src="C:\Users\Lenovo\Desktop\imz\product-6.jpg" alt="Black printed t-shirt">
+                <h4>Black Printed T-shirt</h4>
+                <div class="ratings">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-o" ></i><i class="fa fa-star-o"></i>
+                </div>
+                <p>$50.00</p>
+                <button class="add-cart-btn" data-name="Black Printed T-shirt" data-price="$50.00">Add to Cart</button>
+                <button class="add-cart-btn view-details-btn" data-name="Black Printed T-shirt" data-price="$50.00" data-desc="A comfortable black printed tee." data-img="E:\imz\product-6.jpg">View Details</button>
+            </div>
+            <div class="col-4">
+                <img src="C:\Users\Lenovo\Desktop\imz\product-7.jpg" alt="Socks">
+                <h4>Socks</h4>
+                <div class="ratings">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-o" ></i><i class="fa fa-star-o"></i>
+                </div>
+                <p>$50.00</p>
+                <button class="add-cart-btn" data-name="Socks" data-price="$50.00">Add to Cart</button>
+                <button class="add-cart-btn view-details-btn" data-name="Socks" data-price="$50.00" data-desc="Sports socks for comfort." data-img="E:\imz\product-7.jpg">View Details</button>
+            </div>
+            <div class="col-4">
+                <img src="C:\Users\Lenovo\Desktop\imz\product-8.jpg" alt="Watch">
+                <h4>Watch</h4>
+                <div class="ratings">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-o" ></i><i class="fa fa-star-o"></i>
+                </div>
+                <p>$50.00</p>
+                <button class="add-cart-btn" data-name="Watch" data-price="$50.00">Add to Cart</button>
+                <button class="add-cart-btn view-details-btn" data-name="Watch" data-price="$50.00" data-desc="A sleek digital sports watch." data-img="E:\imz\product-8.jpg">View Details</button>
+            </div>
+            <div class="col-4">
+                <img src="C:\Users\Lenovo\Desktop\imz\product-9.jpg" alt="Watch">
+                <h4>Watch</h4>
+                <div class="ratings">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-o" ></i><i class="fa fa-star-o"></i>
+                </div>
+                <p>$50.00</p>
+                <button class="add-cart-btn" data-name="Watch (Analog)" data-price="$50.00">Add to Cart</button>
+                <button class="add-cart-btn view-details-btn" data-name="Watch (Analog)" data-price="$50.00" data-desc="A rugged analog watch." data-img="E:\imz\product-9.jpg">View Details</button>
+            </div>
+            <div class="col-4">
+                <img src="C:\Users\Lenovo\Desktop\imz\product-10.jpg" alt="Shoes">
+                <h4>Shoes</h4>
+                <div class="ratings">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-o" ></i><i class="fa fa-star-o"></i>
+                </div>
+                <p>$50.00</p>
+                <button class="add-cart-btn" data-name="Shoes (Trainers)" data-price="$50.00">Add to Cart</button>
+                <button class="add-cart-btn view-details-btn" data-name="Shoes (Trainers)" data-price="$50.00" data-desc="Lightweight trainers for running." data-img="E:\imz\product-10.jpg">View Details</button>
+            </div>
+            <div class="col-4">
+                <img src="C:\Users\Lenovo\Desktop\imz\product-11.jpg" alt="Shoes">
+                <h4>Shoes</h4>
+                <div class="ratings">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-o" ></i><i class="fa fa-star-o"></i>
+                </div>
+                <p>$50.00</p>
+                <button class="add-cart-btn" data-name="Shoes (Sneakers)" data-price="$50.00">Add to Cart</button>
+                <button class="add-cart-btn view-details-btn" data-name="Shoes (Sneakers)" data-price="$50.00" data-desc="Modern high-top sneakers." data-img="E:\imz\product-11.jpg">View Details</button>
+            </div>
+            <div class="col-4">
+                <img src="C:\Users\Lenovo\Desktop\imz\product-12.jpg" alt="Pants">
+                <h4>Pants</h4>
+                <div class="ratings">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-o" ></i><i class="fa fa-star-o"></i>
+                </div>
+                <p>$50.00</p>
+                <button class="add-cart-btn" data-name="Pants (Joggers)" data-price="$50.00">Add to Cart</button>
+                <button class="add-cart-btn view-details-btn" data-name="Pants (Joggers)" data-price="$50.00" data-desc="Comfortable grey joggers." data-img="E:\imz\product-12.jpg">View Details</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="offer">
+        <div class="small-container">
+            <div class="row">
+                <div class="col-2">
+                    <img src="C:\Users\Lenovo\Desktop\imz\exclusive.png" class="offer-img" alt="Smart Band 4">
+                </div>
+                <div class="col-2">
+                    <p>Exclusively Available on Red Store</p>
+                    <h1>Smart Band 4</h1>
+                    <small>The Mi Smart Band 4 features a 39.9% larger (than Mi Band 3) AMOLED color <br>
+                        full-touch display with adjustable brightness, so everything is clear as can be.</small>
+                        <a href="#" class="btn">Buy Now &#8594;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="brands">
+        <div class="small-container">
+            <div class="row">
+                <div class="col-5">
+                    <img src="C:\Users\Lenovo\Desktop\imz\logo-godrej.png" alt="Godrej Logo">
+                </div>
+                <div class="col-5">
+                    <img src="C:\Users\Lenovo\Desktop\imz\logo-oppo.png" alt="Oppo Logo">
+                </div>
+                <div class="col-5">
+                    <img src="C:\Users\Lenovo\Desktop\imz\logo-coca-cola.png" alt="Coca-Cola Logo">
+                </div>
+                <div class="col-5">
+                    <img src="C:\Users\Lenovo\Desktop\imz\logo-paypal.png" alt="PayPal Logo">
+                </div>
+                <div class="col-5">
+                    <img src="C:\Users\Lenovo\Desktop\imz\logo-philips.png" alt="Philips Logo">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="footer-col-1">
+                    <h3>Download Our App</h3>
+                    <p>Download App for Android and iOS mobile phones.</p>
+                    <div class="app-logo">
+                        <img src="C:\Users\Lenovo\Desktop\imz\play-store.png" alt="Play Store">
+                        <img src="C:\Users\Lenovo\Desktop\imz\app-store.png" alt="App Store">
+                    </div>
+                </div>
+                <div class="footer-col-2">
+                    <img src="C:\Users\Lenovo\Desktop\imz\logo-white.png" width="125px" alt="Red Store White Logo">
+                    <p>Our purpose is to sustainably make the pleasure and <br> benefits of sports accessible to the many.</p>
+                </div>
+                <div class="footer-col-3">
+                    <h3>Useful Links</h3>
+                    <ul>
+                        <li><a href="#">Coupons</a></li>
+                        <li><a href="#">Blog Post</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">Join Affiliate</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col-4">
+                    <h3>Follow Us</h3>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="cop">Copyright 2023 - Red Store Ecommerce</p>
+        </div>
+    </footer>
+    
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-body">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('product-modal');
+            const closeModalBtn = document.querySelector('.close-modal');
+            const modalBody = document.getElementById('modal-body');
+            const notification = document.getElementById('cart-notification');
+
+            // --- Menu Toggle (for mobile) ---
+            window.menutoggle = function() {
+                const menuItems = document.getElementById('menuItems');
+                // Simple toggle logic (CSS will need to handle the display)
+                if (menuItems.style.maxHeight === "0px" || menuItems.style.maxHeight === "") {
+                    menuItems.style.maxHeight = "200px";
+                    // Add/Remove a class to toggle mobile menu visibility via CSS media query
+                } else {
+                    menuItems.style.maxHeight = "0px";
+                }
+            };
+
+            // --- Modal Control ---
+            closeModalBtn.onclick = function() {
+                modal.style.display = 'none';
+            };
+            window.onclick = function(event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            };
+
+            // --- Notification Function ---
+            function showNotification() {
+                notification.style.display = 'block';
+                // Use a short delay before adding the 'show' class to ensure the transition runs
+                setTimeout(() => {
+                    notification.classList.add('show');
+                }, 10);
+                
+                // Hide the notification after 3 seconds
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    // Wait for the transition to finish before setting display to 'none'
+                    setTimeout(() => {
+                        notification.style.display = 'none';
+                    }, 500); // 500ms matches the CSS transition duration
+                }, 3000); 
+            }
+
+            // --- View Details Functionality ---
+            document.querySelectorAll('.view-details-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const name = btn.getAttribute('data-name');
+                    const price = btn.getAttribute('data-price');
+                    const desc = btn.getAttribute('data-desc');
+                    const img = btn.getAttribute('data-img');
+                    
+                    // Populate modal content
+                    modalBody.innerHTML = `
+                        <img src='${img}' alt='${name}' style='width:80%;max-height:300px;object-fit:contain;border-radius:8px;margin-bottom:16px;'>
+                        <h2 style='color:#e74c3c;margin-bottom:5px;'>${name}</h2>
+                        <p style='margin-bottom:15px;color:#555;'>${desc}</p>
+                        <p style='font-weight:700;font-size:1.2rem;color:#222;'>${price}</p>
+                        <button class="add-cart-btn" data-name="${name}" data-price="${price}" style="margin-top:20px;">Add to Cart</button>
+                    `;
+                    
+                    // Re-attach add-to-cart listener to the new button in the modal
+                    modalBody.querySelector('.add-cart-btn').addEventListener('click', function() {
+                        handleAddToCart(this);
+                        modal.style.display = 'none'; // Close modal after adding
+                    });
+
+                    // Show modal
+                    modal.style.display = 'flex';
+                });
+            });
+
+            // --- Add to Cart Logic ---
+            let cart = [];
+
+            function handleAddToCart(btn) {
+                const name = btn.getAttribute('data-name');
+                const price = btn.getAttribute('data-price');
+                cart.push({name, price});
+                
+                showNotification();
+                
+                console.log('Cart contents:', cart); // For debugging
+            }
+
+            // Attach listener to all main Add to Cart buttons
+            document.querySelectorAll('.add-cart-btn').forEach(btn => {
+                // Ensure we only attach to the main buttons here, not the View Details ones (handled above)
+                if (!btn.classList.contains('view-details-btn')) { 
+                    btn.addEventListener('click', function() {
+                        handleAddToCart(this);
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
